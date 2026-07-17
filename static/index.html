@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordNet de Verbos do Português do Brasil - Versão 1.0</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌐 WordNet de Verbos do Português do Brasil</h1>
+                <p>Busca dos Synsets, Glosas e Indexação com a Wordnet de Princeton</p>
+                <p>Versão Piloto</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-box">
+                    <div class="search-input-group">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input"
+                            placeholder="Digite um verbo, sinônimo ou descrição..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="search-btn">🔍 Buscar</button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="tipoSemantico">Tipo Semântico:</label>
+                            <select id="tipoSemantico" class="filter-select">
+                                <option value="">--- Todos ---</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="modoBusca">Modo de Busca:</label>
+                            <select id="modoBusca" class="filter-select">
+                                <option value="tudo">Tudo (Verbo + Sinônimos + Glosa)</option>
+                                <option value="chave">Apenas Verbo Principal</option>
+                                <option value="sinonimo">Apenas Sinônimos</option>
+                                <option value="glosa">Apenas Descrição</option>
+                            </select>
+                        </div>
+
+                        <button id="limparBtn" class="clear-btn">🗑️ Limpar Filtros</button>
+                    </div>
+
+                    <!-- Autocomplete -->
+                    <div id="autocompleteBox" class="autocomplete-box" style="display: none;"></div>
+                </div>
+
+                <!-- Stats -->
+                <div id="statsBox" class="stats-box">
+                    <p>⏳ Carregando estatísticas...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div id="resultInfo" class="result-info" style="display: none;"></div>
+                
+                <div id="resultsContainer" class="results-container">
+                    <p class="empty-state">👉 Digite um verbo para fazer a busca</p>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Buscando...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>WordNet de Verbos do Português do Brasil - Protótipo</p>
+            <p><small>Dados estruturados para pesquisa linguística e de pareamento com a WordNet de Princeton</small></p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
